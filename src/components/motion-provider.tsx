@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { useEffectsEnabled } from "@/components/use-effects-enabled";
 import {
   domMax,
   LazyMotion,
@@ -36,10 +37,12 @@ function ScrollProgress() {
 }
 
 export function MotionProvider({ children }: MotionProviderProps) {
+  const effectsEnabled = useEffectsEnabled();
+
   return (
     <LazyMotion features={domMax} strict>
       <MotionConfig reducedMotion="user">
-        <ScrollProgress />
+        {effectsEnabled && <ScrollProgress />}
         {children}
       </MotionConfig>
     </LazyMotion>

@@ -7,6 +7,8 @@ import { ArrowUpRight, CornerDownLeft, Github, Search, X } from "lucide-react";
 import { m, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { portfolio, type ArchiveProject, type Project } from "@/data/portfolio";
+import { projectPreviews } from "@/data/project-previews";
+import { useEffectsEnabled } from "@/components/use-effects-enabled";
 import styles from "./project-index.module.css";
 
 const projects: readonly (Project | ArchiveProject)[] = [...portfolio.projects, ...portfolio.archiveProjects];
@@ -20,14 +22,15 @@ export function ProjectIndex() {
   const id = useId();
   const router = useRouter();
   const reduceMotion = useReducedMotion();
+  const effectsEnabled = useEffectsEnabled();
+  const animatePreview = effectsEnabled && !reduceMotion;
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const results = projects.filter((project) => {
     const text = [project.title, project.category, project.summary, ...(project.searchTerms ?? []), ...project.stack].join(" ").toLowerCase();
     return terms.every((term) => text.includes(term));
   });
   const selected = results.find((project) => project.slug === selectedSlug) ?? results[0];
-  const number = selected ? String(projects.indexOf(selected) + 1).padStart(2, "0") : "00";
-  const visual = selected && "visual" in selected ? selected.visual : null;
+  const visual = selected ? projectPreviews[selected.slug] : null;
 
   function updateQuery(value: string) {
     setQuery(value);
@@ -149,13 +152,11 @@ export function ProjectIndex() {
           </div>
 
           {selected ? <aside className={styles.preview} aria-label={`${selected.title} preview`}>
-            <m.div className={styles.poster} key={selected.slug} aria-hidden="true" initial={reduceMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}>
-              <div className={styles.posterMeta}><span>Project / {number}</span><span>{selected.category}</span></div>
-              <span className={styles.posterNumber}>{number}</span>
-              {visual?.kind === "image" ? <div className={styles.posterImage}><Image src={visual.src} alt="" fill sizes="(max-width: 760px) 0px, 320px" style={{ objectFit: visual.fit ?? "cover" }} /></div> : <div className={styles.posterGrid}>{Array.from({ length: 16 }, (_, index) => <i key={index} />)}</div>}
-              <strong className={styles.posterTitle}>{selected.title}</strong>
-              <span className={styles.posterFooter}>Selected work / Gabriel Paclibar</span>
-            </m.div>
+            {visual && (
+              <m.div className={styles.previewImage} key={selected.slug} data-format={visual.format} initial={animatePreview ? { opacity: 0, y: 6 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: animatePreview ? 0.22 : 0 }}>
+                <Image src={visual.src} alt={visual.alt} fill sizes="320px" />
+              </m.div>
+            )}
             <div className={styles.previewCopy}><p>{selected.summary}</p><ul aria-label={`${selected.title} technologies`}>{selected.stack.map((tool) => <li key={tool}>{tool}</li>)}</ul></div>
             <div className={styles.previewLinks}>
               <Link href={`/projects/${selected.slug}`} onClick={closeIndex}>Open case study <ArrowUpRight aria-hidden="true" /></Link>

@@ -3,6 +3,7 @@
 import { useState, type CSSProperties } from "react";
 import { Database } from "lucide-react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
+import { useEffectsEnabled } from "@/components/use-effects-enabled";
 import {
   SiArduino,
   SiFastapi,
@@ -64,7 +65,9 @@ const skillVariants = {
 
 export function SkillKeyboard({ skills }: SkillKeyboardProps) {
   const [activeName, setActiveName] = useState(skills[0]?.name ?? "");
-  const reduceMotion = useReducedMotion();
+  const systemReducedMotion = useReducedMotion();
+  const effectsEnabled = useEffectsEnabled();
+  const reduceMotion = !effectsEnabled || systemReducedMotion;
   const activeSkill = skills.find((skill) => skill.name === activeName) ?? skills[0];
   const activeIndex = skills.findIndex((skill) => skill.name === activeSkill?.name);
 

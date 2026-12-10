@@ -1,7 +1,5 @@
 .folio-hero__footer { justify-content: space-between; }
 .github-activity { margin-top: 48px; }
-.project-entry__links, .archive-card__links { flex-wrap: wrap; }
-.project-entry__links > a:first-child, .archive-card__links > a:first-child { color: var(--red); }
 
 .case-study { width: var(--shell); max-width: 1160px; margin: 0 auto; padding: 48px 0 36px; }
 .case-study__back, .case-study__links a, .case-study__links > span, .case-study__footer a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: .85rem; }
@@ -17,9 +15,9 @@
 .case-study__links a:hover, .case-study__back:hover, .case-study__footer a:hover { color: var(--red); }
 .case-study__links > span { color: var(--muted); }
 .case-study__image { margin: 36px 0 0; }
-.case-study__image > div { position: relative; aspect-ratio: 16 / 9; background: #fdfaf3; border: 1px solid var(--line-soft); }
-.case-study__image img { object-fit: cover; }
-.case-study__image--contain img { object-fit: contain; padding: 32px; }
+.case-study__image > div { position: relative; aspect-ratio: 16 / 10; background: var(--panel); border: 1px solid var(--line-soft); border-radius: 18px; overflow: hidden; }
+.case-study__image img { object-fit: contain; }
+.case-study__image--phone > div { aspect-ratio: 9 / 19; max-width: 400px; }
 .case-study__image figcaption { color: var(--muted); font-size: .75rem; line-height: 1.6; margin-top: 10px; }
 .case-study__layout { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 56px; align-items: start; padding-top: 48px; }
 .case-study__contents { position: sticky; top: 120px; display: grid; gap: 4px; }

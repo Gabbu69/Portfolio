@@ -114,6 +114,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-effects="off"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${bebasNeue.variable} h-full antialiased`}
     >

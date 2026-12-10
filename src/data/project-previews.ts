@@ -1,0 +1,122 @@
+import type { allProjects } from "./portfolio";
+
+type ProjectPreview = {
+  src: string;
+  alt: string;
+  format?: "phone";
+  tone?: "sage" | "sand" | "rose" | "lavender";
+};
+
+export const projectPreviews: Readonly<Record<string, ProjectPreview>> = {
+  "usm-hospital": {
+    src: "/images/projects/usm-hospital.webp",
+    alt: "USM Hospital Information System sign-in screen",
+    tone: "lavender",
+  },
+  "thesis-defense-scheduler": {
+    src: "/images/psits-thesis-scheduler.webp",
+    alt: "PSITS Thesis Defense Scheduler sign-in screen",
+    tone: "lavender",
+  },
+  pasibudget: {
+    src: "/images/projects/pasibudget.webp",
+    alt: "PaSiBudget overview showing a sample rice farm budget",
+    tone: "sage",
+  },
+  halalscan: {
+    src: "/images/halalscan-knowledge.webp",
+    alt: "HalalScan ingredient knowledge interface",
+    tone: "sage",
+  },
+  "ligtas-ai": {
+    src: "/images/projects/ligtas-ai.webp",
+    alt: "LIGTAS-AI preparedness guidance interface",
+  },
+  agripresyo: {
+    src: "/images/projects/agripresyo.webp",
+    alt: "AgriPresyo agricultural market homepage",
+    tone: "sage",
+  },
+  rmais: {
+    src: "/images/projects/rmais.webp",
+    alt: "RMAIS rice and palay market interface",
+    tone: "sage",
+  },
+  "mlang-go": {
+    src: "/images/projects/mlang-go.webp",
+    alt: "M’lang Go directory and errands home screen",
+    format: "phone",
+    tone: "sage",
+  },
+  presyogo: {
+    src: "/images/projects/presyogo.webp",
+    alt: "PresyoGo price notebook with sample shopping observations",
+    format: "phone",
+    tone: "sand",
+  },
+  "honesty-store": {
+    src: "/images/projects/honesty-store.webp",
+    alt: "Sinolinding Honesty Store mobile welcome screen",
+    format: "phone",
+    tone: "rose",
+  },
+  thesisflow: {
+    src: "/images/projects/thesisflow.webp",
+    alt: "ThesisFlow dashboard with a fictional thesis workspace",
+    format: "phone",
+    tone: "lavender",
+  },
+  anitala: {
+    src: "/images/projects/anitala.webp",
+    alt: "AniTala workspace running with synthetic teaching data",
+    tone: "sage",
+  },
+  scopewatch: {
+    src: "/images/projects/scopewatch-dashboard.webp",
+    alt: "ScopeWatch dashboard with the sample CampusConnect project",
+    tone: "lavender",
+  },
+  "yakap-consulta": {
+    src: "/images/projects/yakap-consulta.webp",
+    alt: "YAKAP Consulta financial monitoring sign-in screen",
+  },
+  "flow-ruby": {
+    src: "/images/projects/flow-ruby.webp",
+    alt: "Ruby cycle-care app welcome screen",
+    format: "phone",
+    tone: "rose",
+  },
+  pacs: {
+    src: "/images/projects/pacs.webp",
+    alt: "PACS research desk",
+  },
+  ugnay: {
+    src: "/images/projects/ugnay.webp",
+    alt: "UGNAY research atlas and alignment workspace",
+    tone: "lavender",
+  },
+  gabay: {
+    src: "/images/projects/gabay.webp",
+    alt: "GABAY palay-price decision support interface",
+    tone: "sage",
+  },
+  "loyalty-scan": {
+    src: "/images/projects/loyalty-scan.webp",
+    alt: "Loyalty Scan staff console in demo mode",
+    tone: "sand",
+  },
+  "kabacan-pickleplay": {
+    src: "/images/projects/kabacan-pickleplay.webp",
+    alt: "Kabacan PicklePlay court discovery interface",
+    tone: "sage",
+  },
+  siloguard: {
+    src: "/images/projects/siloguard.webp",
+    alt: "SiloGuard rice storage monitoring dashboard",
+  },
+  yaelitos: {
+    src: "/images/projects/yaelitos.webp",
+    alt: "Yaelitos restaurant homepage with food photography",
+    tone: "sand",
+  },
+} satisfies Record<(typeof allProjects)[number]["slug"], ProjectPreview>;

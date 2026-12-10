@@ -3,11 +3,10 @@ import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 import { effectsAllowed, effectsBootstrap } from "../src/lib/effects-preference";
 
-test("explicit effects preference overrides the system only when the visitor chooses", () => {
-  assert.equal(effectsAllowed(undefined, true), false);
-  assert.equal(effectsAllowed(undefined, false), true);
-  assert.equal(effectsAllowed("on", true), true);
-  assert.equal(effectsAllowed("off", false), false);
+test("effects require an explicit opt-in", () => {
+  assert.equal(effectsAllowed(undefined), false);
+  assert.equal(effectsAllowed("on"), true);
+  assert.equal(effectsAllowed("off"), false);
 });
 
 function initialize({ reduced = true, saved, query = "", blocked = false }: {
@@ -29,8 +28,9 @@ function initialize({ reduced = true, saved, query = "", blocked = false }: {
   return { dataset, stored };
 }
 
-test("first visit follows reduced motion, and the explicit enable link persists the site preference", () => {
+test("first visit disables effects regardless of system preference, and opt-in persists", () => {
   assert.equal(initialize().dataset.effects, "off");
+  assert.equal(initialize({ reduced: false }).dataset.effects, "off");
   const enabled = initialize({ query: "?effects=on" });
   assert.equal(enabled.dataset.effects, "on");
   assert.equal(enabled.stored, "on");

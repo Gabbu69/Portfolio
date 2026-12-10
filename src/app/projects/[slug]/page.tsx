@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { projectPreviews } from "@/data/project-previews";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Github, Layers, LockKeyhole } from "lucide-react";
@@ -31,7 +32,7 @@ export default async function ProjectPage({ params }: Props) {
   const project = getProjectBySlug((await params).slug);
   if (!project) notFound();
   const study: ProjectCaseStudy = project.caseStudy;
-  const image = "visual" in project && project.visual.kind === "image" ? project.visual : undefined;
+  const image = projectPreviews[project.slug];
   const sections = ["Overview", "Features", "Workflow", "Technical layers", "Limitations", "Evidence"];
   return (
     <>
@@ -51,7 +52,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </header>
         {image ? (
-          <figure className={`case-study__image case-study__image--${image.fit ?? "cover"}`} data-virus-reveal={`${project.slug}-image`}>
+          <figure className={`case-study__image case-study__image--${image.format ?? "screen"}`} data-virus-reveal={`${project.slug}-image`}>
             <div><Image src={image.src} alt={image.alt} fill sizes="(max-width: 768px) 92vw, 1040px" /></div>
             <figcaption>{image.alt}</figcaption>
           </figure>
@@ -81,6 +82,7 @@ export default async function ProjectPage({ params }: Props) {
             </section>
             <section id="limitations" aria-labelledby="limitations-title" data-virus-reveal={`${project.slug}-limitations`}>
               <p className="eyebrow">05 / Limitations</p><h2 id="limitations-title">What to keep in mind.</h2>
+              {"note" in project && project.note ? <p>{project.note}</p> : null}
               <ul className="case-study__limitations">{study.limitations.map(item => <li key={item}>{item}</li>)}</ul>
             </section>
             <section id="evidence" aria-labelledby="evidence-title" data-virus-reveal={`${project.slug}-evidence`}>

@@ -106,9 +106,9 @@ test("letter, image and body-text crews keep painting their own content in paral
   }
 });
 
-function bootstrap(options: { seen?: boolean; brokenStorage?: boolean; reduced?: boolean; effects?: "on" | "off"; restored?: boolean; reload?: boolean; scrollY?: number; hash?: string; path?: string; hidden?: boolean } = {}) {
+function bootstrap(options: { seen?: boolean; brokenStorage?: boolean; reduced?: boolean; effects?: "on" | "off" | "default"; restored?: boolean; reload?: boolean; scrollY?: number; hash?: string; path?: string; hidden?: boolean } = {}) {
   const dataset: Record<string, string> = {};
-  if (options.effects) dataset.effects = options.effects;
+  if (options.effects !== "default") dataset.effects = options.effects ?? "on";
   const timers: { callback: () => void; ms: number }[] = [];
   const events: Record<string, (event: { persisted?: boolean; key?: string }) => void> = {};
   runInNewContext(virusBootstrap, {
@@ -138,8 +138,8 @@ test("startup expires independently of hydration, including with blocked storage
   }
 });
 
-test("startup skips ordinary anchor navigation, direct case studies, reduced motion and history restores", () => {
-  for (const exception of [{ hash: "#work" }, { path: "/projects/pasibudget" }, { reduced: true }, { restored: true }, { hidden: true }]) {
+test("startup skips ordinary anchor navigation, direct case studies, default-off visits and history restores", () => {
+  for (const exception of [{ hash: "#work" }, { path: "/projects/pasibudget" }, { effects: "default" as const }, { restored: true }, { hidden: true }]) {
     const { dataset, timers } = bootstrap(exception);
     assert.equal(dataset.virusIntro, undefined);
     assert.equal(timers.length, 0);

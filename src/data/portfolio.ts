@@ -15,21 +15,6 @@ export const projectCategories = [
 
 export type ProjectCategory = (typeof projectCategories)[number];
 
-export type ProjectVisual =
-  | {
-      kind: "image";
-      src: string;
-      alt: string;
-      fit?: "cover" | "contain";
-      tone?: "institution" | "product" | "agriculture";
-    }
-  | {
-      kind: "interface";
-      label: string;
-      detail: string;
-      tone: "signal" | "market";
-    };
-
 export type Project = {
   slug: string;
   caseStudy: ProjectCaseStudy;
@@ -44,14 +29,12 @@ export type Project = {
   stack: readonly string[];
   repo: string;
   live?: string;
-  visual: ProjectVisual;
 };
 
 export type ArchiveProject = {
   slug: string;
   caseStudy: ProjectCaseStudy;
   title: string;
-  code: string;
   category: Exclude<ProjectCategory, "All">;
   summary: string;
   searchTerms?: readonly string[];
@@ -59,7 +42,6 @@ export type ArchiveProject = {
   stack: readonly string[];
   repo: string;
   live?: string;
-  tone: "ruby" | "research" | "field" | "loyalty" | "local" | "hardware" | "hospitality";
 };
 
 export type SkillIcon =
@@ -135,13 +117,6 @@ export const portfolio = {
       note: "Built around distinct workflows for administrators, doctors, nurses, pharmacists, laboratory staff, radiology staff, and receptionists.",
       stack: ["Laravel", "PHP", "Vue", "Tailwind"],
       repo: "https://github.com/rzgonzaga/USMHospital",
-      visual: {
-        kind: "image",
-        src: "/images/usm-hospital-logo-cutout.png",
-        alt: "USM Hospital logo used in the hospital system case study",
-        fit: "contain",
-        tone: "institution",
-      },
     },
     {
       title: "PSITS Thesis Scheduler",
@@ -157,13 +132,6 @@ export const portfolio = {
       stack: ["Next.js", "TypeScript", "Tailwind", "PostgreSQL", "Prisma", "Better Auth", "React PDF"],
       repo: "https://github.com/Gabbu69/PSITS_thesis_scheduler",
       live: "https://psits-thesis-scheduler.vercel.app",
-      visual: {
-        kind: "image",
-        src: "/images/psits-thesis-scheduler.webp",
-        alt: "PSITS Thesis Scheduler public sign-in page",
-        fit: "cover",
-        tone: "product",
-      },
     },
     {
       title: "PaSiBudget",
@@ -178,12 +146,6 @@ export const portfolio = {
       stack: ["React", "TypeScript", "Vite", "Dexie", "decimal.js", "PWA"],
       repo: "https://github.com/Gabbu69/PaSiBudget",
       live: "https://pasibudget.vercel.app",
-      visual: {
-        kind: "interface",
-        label: "PaSiBudget",
-        detail: "Offline · bilingual · break-even",
-        tone: "market",
-      },
     },
     {
       title: "HalalScan",
@@ -198,13 +160,6 @@ export const portfolio = {
       stack: ["React", "TypeScript", "Flask", "OCR"],
       repo: "https://github.com/Gabbu69/HalalScan",
       live: "https://halal-scan-seven.vercel.app",
-      visual: {
-        kind: "image",
-        src: "/images/halalscan-knowledge.webp",
-        alt: "HalalScan knowledge interface with demo content",
-        fit: "cover",
-        tone: "product",
-      },
     },
     {
       title: "LIGTAS-AI",
@@ -218,12 +173,6 @@ export const portfolio = {
       note: "Educational preparedness prototype only—not a live warning service, emergency router, predictor, or medical adviser.",
       stack: ["Python", "FastAPI", "SQLite FTS5", "BM25"],
       repo: "https://github.com/Gabbu69/Ligtas_AI",
-      visual: {
-        kind: "interface",
-        label: "LIGTAS—AI",
-        detail: "Offline · cited · bounded",
-        tone: "signal",
-      },
     },
     {
       title: "AgriPresyo",
@@ -237,12 +186,6 @@ export const portfolio = {
       note: "Uses a simulated real-time trading experience to make agricultural price information easier to compare and understand.",
       stack: ["React", "TypeScript", "Tailwind", "Recharts"],
       repo: "https://github.com/Gabbu69/AgriPresyo",
-      visual: {
-        kind: "interface",
-        label: "AgriPresyo",
-        detail: "Philippine market pulse",
-        tone: "market",
-      },
     },
     {
       title: "RMAIS",
@@ -256,13 +199,6 @@ export const portfolio = {
       note: "The prototype does not claim to forecast future prices.",
       stack: ["Laravel", "PHP", "Blade", "MySQL"],
       repo: "https://github.com/Gabbu69/RMAIS",
-      visual: {
-        kind: "image",
-        src: "/images/rmais-visual.svg",
-        alt: "RMAIS rice market information illustration",
-        fit: "contain",
-        tone: "agriculture",
-      },
     },
   ] satisfies readonly Project[],
   archiveProjects: [
@@ -271,101 +207,86 @@ export const portfolio = {
       slug: "mlang-go",
       searchTerms: ["Mlang Pocket", "M’lang Pocket", "mlang-pocket", "Mlang Go"],
       caseStudy: caseStudies["mlang-go"],
-      code: "MG",
       category: "Community",
       summary:
         "A local-first M’lang directory and personal errands pocket for searching provisional services, saving places, checking documents, and keeping source notes close at hand.",
       note: "M’lang Go is the visible rebrand of M’lang Pocket. Its directory is a provisional starter dataset, not an official LGU service or live office-availability feed.",
       stack: ["React", "TypeScript", "Vite", "Tailwind", "Capacitor", "PWA"],
       repo: "https://github.com/Gabbu69/Mlang-Go",
-      tone: "local",
     },
     {
       title: "PresyoGo",
       slug: "presyogo",
       searchTerms: ["Mlang Presyo", "Presyo Mlang", "Presyo Go", "mlang-presyo"],
       caseStudy: caseStudies["presyogo"],
-      code: "PG",
       category: "Community",
       summary:
         "An offline price notebook and shopping planner for dated observations, like-for-like comparisons, budgets, purchases, spending, and validated backups anywhere in the Philippines.",
       note: "Previously Presyo M’lang; the app keeps its internal identity for update compatibility while presenting the PresyoGo name.",
       stack: ["Flutter", "Dart", "Drift", "SQLite", "Riverpod", "Android"],
       repo: "https://github.com/Gabbu69/Mlang-Presyo",
-      tone: "local",
     },
     {
       title: "Sinolinding Honesty Store",
       slug: "honesty-store",
       searchTerms: ["Honesty Store", "Sinolinding"],
       caseStudy: caseStudies["honesty-store"],
-      code: "HS",
       category: "Community",
       summary:
         "A small-store operations app connecting a photo menu, cash or utang checkout, water payments, shared-key handovers, notebook encoding, repayments, stock, and reconciliation.",
       note: "Designed for one boarding-house honesty store; practice data is separate from real records and hosted operations require their own configuration and checks.",
       stack: ["React", "TypeScript", "Vite", "Supabase", "IndexedDB", "Capacitor"],
       repo: "https://github.com/Gabbu69/Honesty-Store",
-      tone: "local",
     },
     {
       title: "ThesisFlow",
       slug: "thesisflow",
       searchTerms: ["Thesis Flow", "Thesis-Flow"],
       caseStudy: caseStudies["thesisflow"],
-      code: "TF",
       category: "Research",
       summary:
         "A private offline Android companion for chapters, adviser corrections, consultations, document versions, submissions, deadlines, defense preparation, reports, and backups.",
       note: "A one-user offline companion with a USM preparation guide. The public Android download is an evaluation build; it does not certify adviser approval or submission delivery.",
       stack: ["Flutter", "Dart", "Drift", "SQLite", "Android", "PDF"],
       repo: "https://github.com/Gabbu69/Thesis-Flow",
-      tone: "research",
     },
     {
       title: "AniTala",
       slug: "anitala",
       caseStudy: caseStudies["anitala"],
-      code: "AT",
       category: "Research",
       summary:
         "A Java application connecting harvest intake, produce sales, FEFO inventory, waste, and audit-safe sale voiding to repeatable warehouse ETL, Apriori rules, and K-means buyer segmentation.",
       note: "A local classroom prototype with synthetic teaching data; its mining patterns are not findings about real agricultural behavior.",
       stack: ["Java", "Javalin", "SQLite", "JavaScript", "JDBC", "JUnit"],
       repo: "https://github.com/Gabbu69/AniTala_v2",
-      tone: "field",
     },
     {
       title: "ScopeWatch",
       slug: "scopewatch",
       caseStudy: caseStudies["scopewatch"],
-      code: "SW",
       category: "Research",
       summary:
         "A requirements-traceability workspace linking problems, objectives, features, tests, evidence, and change decisions, with server-side membership checks and deterministic scope-risk findings.",
       note: "A workspace prototype with private deployment access; the public source documents its authorization and audit behavior.",
       stack: ["Next.js", "TypeScript", "Cloudflare D1", "R2", "Drizzle", "Supabase Auth"],
       repo: "https://github.com/Gabbu69/ScopeWatch",
-      tone: "research",
     },
     {
       title: "YAKAP Consulta",
       slug: "yakap-consulta",
       caseStudy: caseStudies["yakap-consulta"],
-      code: "YK",
       category: "Healthcare",
       summary:
         "A financial-monitoring prototype connecting beneficiary readiness, service costs, receivables, payments, co-payments, variances, and reports through role controls and traceable audit history.",
       note: "The demo uses fictional records. It does not submit data to PhilHealth or claim accreditation or medical-system certification.",
       stack: ["Laravel", "React", "TypeScript", "Inertia", "SQLite"],
       repo: "https://github.com/Gabbu69/YAKAP-Consulta-Financial-Monitoring-System",
-      tone: "local",
     },
     {
       title: "Ruby / FLOW_RUBY",
       slug: "flow-ruby",
       caseStudy: caseStudies["flow-ruby"],
-      code: "RB",
       category: "Healthcare",
       summary:
         "An offline-first educational cycle-care prototype with pill tracking, local Dexie storage, a Capacitor mobile shell, optional single-tenant Supabase sync, and consent-controlled bring-your-own-key AI connections.",
@@ -373,88 +294,74 @@ export const portfolio = {
       stack: ["React", "TypeScript", "Capacitor", "Dexie", "Supabase"],
       repo: "https://github.com/Gabbu69/FLOW_RUBY",
       live: "https://flow-ruby-app.vercel.app/",
-      tone: "ruby",
     },
     {
       title: "PACS",
       slug: "pacs",
       caseStudy: caseStudies["pacs"],
-      code: "PX",
       category: "Research",
       summary:
         "A localhost-only research desk for permitted thesis PDFs, evidence review, FTS5/BM25 and TF-IDF search, an auditable analytical data mart, and a validated PQL interpreter.",
       stack: ["React", "TypeScript", "Express", "SQLite", "PQL"],
       repo: "https://github.com/Gabbu69/PACS",
-      tone: "research",
     },
     {
       title: "UGNAY",
       slug: "ugnay",
       caseStudy: caseStudies["ugnay"],
-      code: "UG",
       category: "Research",
       summary:
         "A Java and Spring research-continuity platform linking problems, studies, objectives, requirements, tests, and outputs through hybrid retrieval, warehouse snapshots, traceability, and RQL.",
       note: "The source prototype is public; its documented Windows Lite v0.2 release assets are not yet published.",
       stack: ["Java 21", "Spring Boot", "React", "MySQL", "ONNX"],
       repo: "https://github.com/Gabbu69/UGNAY",
-      tone: "research",
     },
     {
       title: "GABAY",
       slug: "gabay",
       caseStudy: caseStudies["gabay"],
-      code: "GB",
       category: "Research",
       summary:
         "A mobile-first palay-price thesis system for verified histories, comparisons across naive, moving-average, SES, and ARIMA forecasts, and explainable Sell, Wait, or Monitor guidance.",
       note: "A decision-support research prototype; it does not guarantee a future price or profit.",
       stack: ["Python", "Django", "statsmodels", "PostgreSQL", "PWA"],
       repo: "https://github.com/Gabbu69/GABAY",
-      tone: "field",
     },
     {
       title: "Loyalty Scan",
       slug: "loyalty-scan",
       caseStudy: caseStudies["loyalty-scan"],
-      code: "LS",
       category: "Community",
       summary:
         "A staff-first loyalty system for private QR IDs, fixed visit points, reward redemption, role controls, idempotent operations, row-level security, and an append-only audit ledger.",
       stack: ["Next.js", "TypeScript", "Supabase", "QR", "Tailwind"],
       repo: "https://github.com/Gabbu69/Loyalty-scanner",
       live: "https://loyalty-scanner.vercel.app/",
-      tone: "loyalty",
     },
     {
       title: "Kabacan PicklePlay",
       slug: "kabacan-pickleplay",
       caseStudy: caseStudies["kabacan-pickleplay"],
-      code: "KP",
       category: "Community",
       summary:
         "A local court-discovery and booking prototype with verified-listing gates, schedule-based availability, server-authoritative pricing, atomic double-booking protection, and owner and administrator workflows.",
       stack: ["Laravel", "PHP", "Blade", "Alpine.js", "Leaflet"],
       repo: "https://github.com/Gabbu69/Pickleball_Kabacan_court_access",
-      tone: "local",
     },
     {
       title: "SiloGuard",
       slug: "siloguard",
       caseStudy: caseStudies["siloguard"],
-      code: "SG",
       category: "Community",
       summary:
         "A connected rice-storage monitoring prototype combining ESP32 telemetry with realtime temperature, humidity, air-quality, and moisture dashboards, mold-risk scoring, alerts, rollups, and actuator commands.",
       stack: ["React", "TypeScript", "Supabase", "ESP32", "Realtime"],
       repo: "https://github.com/Gabbu69/SiloGuard",
-      tone: "hardware",
     },
     {
       title: "Yaelitos",
       slug: "yaelitos",
       caseStudy: caseStudies["yaelitos"],
-      code: "YA",
       category: "Community",
       summary:
         "A mobile-first restaurant website with a Supabase booking-request pipeline, Turnstile checks, private staff and owner tools, request-status updates, audit activity, CSV export, and customer-data anonymization.",
@@ -462,7 +369,6 @@ export const portfolio = {
       stack: ["HTML", "CSS", "JavaScript", "Supabase", "Turnstile"],
       repo: "https://github.com/Gabbu69/YAELITOS-",
       live: "https://yaelitos.vercel.app/",
-      tone: "hospitality",
     },
   ] satisfies readonly ArchiveProject[],
   skills: [

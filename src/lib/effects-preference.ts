@@ -1,12 +1,12 @@
 export const EFFECTS_STORAGE_KEY = "gab-portfolio-effects";
 export const EFFECTS_CHANGE_EVENT = "portfolio:effects-change";
 
-export function effectsAllowed(preference: string | null | undefined, reduced: boolean) {
-  return preference === "on" || (preference !== "off" && !reduced);
+export function effectsAllowed(preference: string | null | undefined) {
+  return preference === "on";
 }
 
 export function getEffectsEnabled() {
-  return effectsAllowed(document.documentElement.dataset.effects, matchMedia("(prefers-reduced-motion: reduce)").matches);
+  return effectsAllowed(document.documentElement.dataset.effects);
 }
 
 export function setEffectsEnabled(enabled: boolean) {
@@ -23,6 +23,23 @@ export function setEffectsEnabled(enabled: boolean) {
   window.dispatchEvent(new Event(EFFECTS_CHANGE_EVENT));
 }
 
-// The explicit on/off preview link opts in only this site and browser. Other
-// visitors continue to follow their system preference until they choose.
-export const effectsBootstrap = `(function(){try{var r=document.documentElement,m=matchMedia('(prefers-reduced-motion: reduce)'),p;try{p=localStorage.getItem('${EFFECTS_STORAGE_KEY}')}catch(e){}var q=new URLSearchParams(location.search).get('effects');if(q==='on'||q==='off'){p=q;try{localStorage.setItem('${EFFECTS_STORAGE_KEY}',p)}catch(e){}}r.dataset.effectsPreference=p==='on'||p==='off'?p:'system';var apply=function(){var v=r.dataset.effectsPreference;r.dataset.effects=v==='on'||(v!=='off'&&!m.matches)?'on':'off'};apply();m.addEventListener('change',function(){apply();dispatchEvent(new Event('${EFFECTS_CHANGE_EVENT}'))});addEventListener('storage',function(e){if(e.key!=='${EFFECTS_STORAGE_KEY}'&&e.key!==null)return;r.dataset.effectsPreference=e.newValue==='on'||e.newValue==='off'?e.newValue:'system';apply();dispatchEvent(new Event('${EFFECTS_CHANGE_EVENT}'))})}catch(e){}})()`;
+// Apply the saved choice before paint so the intro never flashes on a first visit.
+export const effectsBootstrap = `(function(){
+  var root=document.documentElement,key='${EFFECTS_STORAGE_KEY}',preference;
+  try{preference=localStorage.getItem(key)}catch(e){}
+  var query=new URLSearchParams(location.search).get('effects');
+  if(query==='on'||query==='off'){
+    preference=query;
+    try{localStorage.setItem(key,query)}catch(e){}
+  }
+  function apply(value){
+    root.dataset.effectsPreference=value==='on'||value==='off'?value:'default';
+    root.dataset.effects=value==='on'?'on':'off';
+  }
+  apply(preference);
+  addEventListener('storage',function(event){
+    if(event.key!==key&&event.key!==null)return;
+    apply(event.newValue);
+    dispatchEvent(new Event('${EFFECTS_CHANGE_EVENT}'));
+  });
+})()`;

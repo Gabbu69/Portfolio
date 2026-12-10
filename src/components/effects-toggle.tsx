@@ -1,17 +1,11 @@
 "use client";
 
 import { Sparkles } from "lucide-react";
-import { useSyncExternalStore } from "react";
-import { getEffectsEnabled, setEffectsEnabled } from "@/lib/effects-preference";
-
-function subscribe(callback: () => void) {
-  const observer = new MutationObserver(callback);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-effects"] });
-  return () => observer.disconnect();
-}
+import { useEffectsEnabled } from "@/components/use-effects-enabled";
+import { setEffectsEnabled } from "@/lib/effects-preference";
 
 export function EffectsToggle({ mobile = false }: { mobile?: boolean }) {
-  const enabled = useSyncExternalStore(subscribe, getEffectsEnabled, () => false);
+  const enabled = useEffectsEnabled();
   return (
     <button
       className={`effects-toggle${mobile ? " effects-toggle--mobile" : ""}`}

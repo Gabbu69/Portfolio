@@ -57,7 +57,7 @@ export function installVirusRuntime(
     const isReload = (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type === "reload";
     const canvas = document.querySelector<HTMLCanvasElement>(".virus-canvas");
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const effectsEnabled = () => root.dataset.effects ? root.dataset.effects === "on" : !motion.matches;
+    const effectsEnabled = () => root.dataset.effects === "on";
     let disposed = false;
     let initialized = false;
     let frame = 0;
@@ -216,7 +216,7 @@ export function installVirusRuntime(
               solo: Math.max(18000, (contact - hospital) / pace * 1200),
               delivery: Math.max(3200, (remaining + scrollY - contact) / pace * 1600),
             };
-            const headings = Array.from(document.querySelectorAll(".page-section h2,.project-entry h3,.contact-section h2")).map(element => {
+            const headings = Array.from(document.querySelectorAll(".page-section h2,#project-results article h3,#project-results article h4,.contact-section h2")).map(element => {
               const rect = element.getBoundingClientRect();
               return { x: rect.left + scrollX, y: rect.top + scrollY, width: rect.width };
             });

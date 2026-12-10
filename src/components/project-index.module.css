@@ -59,16 +59,6 @@
 .result > svg { width: 16px; height: 16px; transition: transform 180ms; }
 .result[aria-selected="true"] > svg { transform: translate(2px, -2px); }
 .preview { min-width: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 24px; border-left: 1px solid var(--line-soft); background: var(--panel); }
-.poster { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 240px; overflow: hidden; padding: 18px; border: 1px solid var(--line); background: var(--paper-bright); }
-.posterMeta { display: flex; justify-content: space-between; gap: 10px; font: .55rem var(--font-geist-mono), monospace; text-transform: uppercase; color: var(--muted); }
-.posterNumber { position: absolute; top: 28px; right: 10px; z-index: -1; font: 11rem/.9 var(--font-display), sans-serif; color: var(--paper-deep); }
-.posterGrid { display: grid; grid-template-columns: repeat(4, 12px); gap: 4px; margin: 24px 0 18px; }
-.posterGrid i { width: 12px; height: 12px; background: var(--red); }
-.posterGrid i:nth-child(3n) { opacity: .25; }
-.posterGrid i:nth-child(5n) { visibility: hidden; }
-.posterImage { position: relative; height: 110px; margin-block: 16px; }
-.posterTitle { position: relative; display: block; max-width: 100%; margin-top: auto; font-family: var(--font-display), sans-serif; font-weight: 400; font-size: clamp(2rem, 3.5vw, 3.4rem); line-height: .95; text-transform: uppercase; overflow-wrap: anywhere; color: var(--red); }
-.posterFooter { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line-soft); font: .52rem var(--font-geist-mono), monospace; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
 .previewCopy > p { color: var(--ink-soft); font-size: .8rem; line-height: 1.75; margin-block: 18px 14px; }
 .previewCopy > ul { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
 .previewCopy li { padding: 5px 7px; border: 1px solid var(--line-soft); font: .56rem var(--font-geist-mono), monospace; }
@@ -107,3 +97,6 @@
   .footer > span:first-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .dialog[open] { animation: none; } .result > svg { transition: none; transform: none !important; } }
+.previewImage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; background: var(--paper-deep); }
+.previewImage img { object-fit: cover; object-position: top; }
+.previewImage[data-format] img { object-fit: contain; object-position: center; }
