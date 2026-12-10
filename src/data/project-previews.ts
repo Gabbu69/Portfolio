@@ -8,6 +8,16 @@ type ProjectPreview = {
 };
 
 export const projectPreviews: Readonly<Record<string, ProjectPreview>> = {
+  anicrew: {
+    src: "/images/projects/anicrew.webp",
+    alt: "AniCrew sample harvest board showing scheduled harvests, confirmed workers, and open slots",
+    tone: "sage",
+  },
+  "forma-trade": {
+    src: "/images/projects/forma-trade.webp",
+    alt: "Forma Trade marketplace showing wholesale product packs, unit prices, and supplier stock",
+    tone: "sand",
+  },
   "usm-hospital": {
     src: "/images/projects/usm-hospital.webp",
     alt: "USM Hospital Information System sign-in screen",

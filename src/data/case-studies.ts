@@ -26,6 +26,53 @@ function study(slug: keyof typeof evidence, content: Omit<ProjectCaseStudy, "sou
 }
 
 export const caseStudies = {
+  anicrew: study("anicrew", {
+    status: "Bilingual harvest coordination prototype",
+    audience: "Rice farmers and crew leaders coordinating work before and during harvest day.",
+    purpose: "Make it easy to tell whether a harvest has enough confirmed workers and see which places reopen when plans change.",
+    features: [
+      { title: "Harvest postings", description: "Record the date, meeting point, duties, daily pay, and number of workers needed." },
+      { title: "Crew offers and confirmations", description: "Accept offers from several crew leaders and keep confirmed workers separate from outstanding offers." },
+      { title: "Rain delays and withdrawals", description: "Reopen places when a crew withdraws and allow eligible crews to reconfirm after the farmer reschedules." },
+      { title: "Attendance and harvest slips", description: "Record crew arrivals and print the agreed terms, booking reference, and revision for field use." },
+    ],
+    workflow: [
+      "Post a harvest and specify how many workers are needed.",
+      "Review crew offers and approve them as space allows.",
+      "Share or print the confirmed plan.",
+      "Record arrivals on harvest day and review any remaining gaps.",
+    ],
+    layers: [
+      { name: "Board", technology: "React · TypeScript", description: "An English and Filipino interface for bookings, crew offers, and attendance." },
+      { name: "Storage", technology: "Browser storage · Cloudflare D1", description: "The sample workspace saves in the browser. The shared board uses Cloudflare D1." },
+    ],
+    limitations: [
+      "The public repository includes a sample workspace. The hosted demo requires access.",
+      "The daily-pay assumption still needs field validation. Coordinator delegation and invite-only accounts are planned.",
+    ],
+  }),
+  "forma-trade": study("forma-trade", {
+    status: "Shared ICT 07 marketplace project",
+    audience: "Retail buyers comparing wholesale packs and suppliers managing their own listings and orders.",
+    purpose: "Let buyers place one purchase order across several suppliers while each supplier handles its own portion of fulfillment and sales.",
+    features: [
+      { title: "Wholesale catalog", description: "Search by product or supplier, compare pack and per-unit prices, and filter by category, price, stock, or rating." },
+      { title: "Multi-supplier checkout", description: "Validate quantities against current stock and track a separate shipment for each supplier." },
+      { title: "Buyer order history", description: "Print orders, track shipment status, review completed purchases, and reorder with current pack sizes and prices." },
+      { title: "Supplier operations", description: "Manage listings, monitor low stock, fulfill orders, and download completed sales as CSV." },
+    ],
+    workflow: [
+      "Browse the catalog and add packs from one or more suppliers.",
+      "Review quantities grouped by supplier and submit the purchase order.",
+      "Each supplier fulfills its own shipment.",
+      "Track deliveries as a buyer or review sales as a supplier.",
+    ],
+    layers: [
+      { name: "Storefront", technology: "Bootstrap · JavaScript · Chart.js", description: "The catalog, buyer and supplier workspaces, and sales charts run in the browser." },
+      { name: "Checkout and inventory", technology: "PHP · PDO · MySQL / MariaDB", description: "Transactions lock stock during checkout and preserve the agreed unit price and pack size on each order line." },
+    ],
+    limitations: ["The repository documents a locally run demo with seeded products and accounts."],
+  }),
   pasibudget: study("pasibudget", {
     status: "Local-first planning research prototype",
     audience: "Rice farmers and researchers exploring season budgets and break-even scenarios.",

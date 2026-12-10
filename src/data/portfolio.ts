@@ -203,6 +203,29 @@ export const portfolio = {
   ] satisfies readonly Project[],
   archiveProjects: [
     {
+      title: "AniCrew",
+      slug: "anicrew",
+      searchTerms: ["Ani Crew", "harvest board", "crew booking"],
+      caseStudy: caseStudies.anicrew,
+      category: "Community",
+      summary:
+        "A bilingual rice-harvest booking board where farmers post jobs, crew leaders offer workers, and both can see confirmed workers, open slots, and harvest-day attendance.",
+      stack: ["React", "TypeScript", "Tailwind CSS", "Drizzle", "Cloudflare D1"],
+      repo: "https://github.com/Gabbu69/AniCrew",
+    },
+    {
+      title: "Forma Trade",
+      slug: "forma-trade",
+      searchTerms: ["Forma-Trade", "wholesale", "marketplace"],
+      caseStudy: caseStudies["forma-trade"],
+      category: "Community",
+      summary:
+        "A wholesale marketplace for workspace products. Retailers can buy from several suppliers in one purchase order, and suppliers manage their own inventory, shipments, and sales.",
+      note: "Co-built with Ruby Jean B. Solomon (Andyyy28) for ICT 07.",
+      stack: ["PHP", "PDO", "MySQL", "Bootstrap", "JavaScript", "Chart.js"],
+      repo: "https://github.com/Gabbu69/Forma-Trade",
+    },
+    {
       title: "M’lang Go",
       slug: "mlang-go",
       searchTerms: ["Mlang Pocket", "M’lang Pocket", "mlang-pocket", "Mlang Go"],

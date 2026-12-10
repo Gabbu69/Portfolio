@@ -1,4 +1,16 @@
 {
+  "anicrew": {
+    "repo": "https://github.com/Gabbu69/AniCrew",
+    "commit": "5d9655e6bb3f72ab7533f0a03a7f579cb5e6425b",
+    "checkedAt": "2026-12-11",
+    "documents": ["README.md", "docs/booking-workflow.md", "docs/images/harvest-board.png"]
+  },
+  "forma-trade": {
+    "repo": "https://github.com/Gabbu69/Forma-Trade",
+    "commit": "8038607c4123a51691e2b5c22a1fea112225ada6",
+    "checkedAt": "2026-12-11",
+    "documents": ["README.md", "docs/data-model.md", "docs/marketplace.jpg"]
+  },
   "pasibudget": {
     "repo": "https://github.com/Gabbu69/PaSiBudget",
     "commit": "53c7dd8a0fead8997c158312006261761c37f6ef",
