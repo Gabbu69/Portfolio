@@ -9,12 +9,14 @@ import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } f
 import { portfolio, type ArchiveProject, type Project } from "@/data/portfolio";
 import { projectPreviews } from "@/data/project-previews";
 import { useEffectsEnabled } from "@/components/use-effects-enabled";
+import { projectSearch } from "@/lib/project-search";
 import styles from "./project-index.module.css";
 
 const projects: readonly (Project | ArchiveProject)[] = [...portfolio.projects, ...portfolio.archiveProjects];
 
 export function ProjectIndex() {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const restoreScroll = useRef<(() => void) | null>(null);
   const [query, setQuery] = useState("");
@@ -24,17 +26,14 @@ export function ProjectIndex() {
   const reduceMotion = useReducedMotion();
   const effectsEnabled = useEffectsEnabled();
   const animatePreview = effectsEnabled && !reduceMotion;
-  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const results = projects.filter((project) => {
-    const text = [project.title, project.category, project.summary, ...(project.searchTerms ?? []), ...project.stack].join(" ").toLowerCase();
-    return terms.every((term) => text.includes(term));
-  });
+  const results = projects.filter(projectSearch(query));
   const selected = results.find((project) => project.slug === selectedSlug) ?? results[0];
   const visual = selected ? projectPreviews[selected.slug] : null;
 
   function updateQuery(value: string) {
     setQuery(value);
     setSelectedSlug("");
+    resultsRef.current?.scrollTo(0, 0);
   }
 
   const openIndex = useCallback(() => {
@@ -43,6 +42,7 @@ export function ProjectIndex() {
     setQuery("");
     setSelectedSlug(projects[0].slug);
     dialog.showModal();
+    resultsRef.current?.scrollTo(0, 0);
     const { overflow, paddingRight } = document.body.style;
     const gutter = window.innerWidth - document.documentElement.clientWidth;
     const padding = parseFloat(getComputedStyle(document.body).paddingRight);
@@ -117,7 +117,7 @@ export function ProjectIndex() {
       <button className={styles.trigger} type="button" onClick={openIndex} aria-label="Open project index" aria-haspopup="dialog" aria-controls={`${id}-dialog`} aria-keyshortcuts="Control+k Meta+k">
         <Search aria-hidden="true" />
         <span>Project index</span>
-        <kbd aria-hidden="true">⌘ K</kbd>
+        <kbd aria-hidden="true">Ctrl/⌘ K</kbd>
       </button>
 
       <dialog className={styles.dialog} id={`${id}-dialog`} ref={dialogRef} aria-labelledby={`${id}-title`} onKeyDown={containTabFocus} onClose={() => restoreScroll.current?.()} onClick={(event) => {
@@ -139,7 +139,7 @@ export function ProjectIndex() {
         <div className={styles.workspace}>
           <div className={styles.collection}>
             <div className={styles.collectionMeta}><span>All the work</span><span role="status" aria-live="polite" aria-atomic="true">{String(results.length).padStart(2, "0")} / {projects.length}</span></div>
-            <div className={styles.results} id={`${id}-results`} role="listbox" aria-label="Matching projects" tabIndex={-1}>
+            <div ref={resultsRef} className={styles.results} id={`${id}-results`} role="listbox" aria-label="Matching projects" tabIndex={-1}>
               {results.map((project) => (
                 <button className={styles.result} type="button" key={project.slug} id={`${id}-${project.slug}`} role="option" aria-selected={project.slug === selected?.slug} tabIndex={-1} onPointerEnter={(event) => { if (event.pointerType === "mouse") setSelectedSlug(project.slug); }} onClick={() => visitProject(project.slug)}>
                   <span className={styles.resultNumber}>{String(projects.indexOf(project) + 1).padStart(2, "0")}</span>
@@ -160,7 +160,7 @@ export function ProjectIndex() {
             <div className={styles.previewCopy}><p>{selected.summary}</p><ul aria-label={`${selected.title} technologies`}>{selected.stack.map((tool) => <li key={tool}>{tool}</li>)}</ul></div>
             <div className={styles.previewLinks}>
               <Link href={`/projects/${selected.slug}`} onClick={closeIndex}>Open case study <ArrowUpRight aria-hidden="true" /></Link>
-              <a href={selected.repo} target="_blank" rel="noreferrer"><Github aria-hidden="true" />{selected.caseStudy.sourceAvailability === "private" ? "Private source" : "Source"}<span className="sr-only"> for {selected.title}{selected.caseStudy.sourceAvailability === "private" ? " (access required)" : ""}</span></a>
+              {selected.caseStudy.sourceAvailability === "public" && <a href={selected.repo} target="_blank" rel="noreferrer"><Github aria-hidden="true" />Source<span className="sr-only"> for {selected.title}</span></a>}
             </div>
           </aside> : <aside className={`${styles.preview} ${styles.blankPreview}`} aria-hidden="true"><span>Keep exploring.</span><p>Every build starts with a useful question.</p></aside>}
         </div>

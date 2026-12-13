@@ -52,14 +52,13 @@ export function ProjectGalleryCard({
               Live demo <ArrowUpRight aria-hidden="true" />
             </a>
           ) : null}
-          <a
-            href={project.repo}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={privateSource ? `Open ${project.title} private repository (access required)` : `View ${project.title} source on GitHub`}
-          >
-            {privateSource ? "Private source" : "Source"} <ArrowUpRight aria-hidden="true" />
-          </a>
+          {privateSource ? (
+            <span>Private source</span>
+          ) : (
+            <a href={project.repo} target="_blank" rel="noreferrer" aria-label={`View ${project.title} source on GitHub`}>
+              Source <ArrowUpRight aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
     </article>

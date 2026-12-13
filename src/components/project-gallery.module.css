@@ -202,7 +202,7 @@
   column-gap: 16px;
 }
 
-.links a {
+.links a, .links > span {
   display: inline-flex;
   align-items: center;
   gap: 5px;

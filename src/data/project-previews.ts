@@ -49,7 +49,7 @@ export const projectPreviews: Readonly<Record<string, ProjectPreview>> = {
   },
   rmais: {
     src: "/images/projects/rmais.webp",
-    alt: "RMAIS rice and palay market interface",
+    alt: "RMAIS palay price board with sample prices, dated observations and 30-day charts",
     tone: "sage",
   },
   "mlang-go": {

@@ -4,6 +4,7 @@ import { Search, X } from "lucide-react";
 import { useState } from "react";
 import { ProjectGalleryCard } from "@/components/project-gallery-card";
 import type { ArchiveProject, Project, ProjectCategory } from "@/data/portfolio";
+import { projectSearch } from "@/lib/project-search";
 import styles from "./project-gallery.module.css";
 
 type ProjectShowcaseProps = {
@@ -16,17 +17,13 @@ export function ProjectShowcase({ projects, archiveProjects, categories }: Proje
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
   const [query, setQuery] = useState("");
   const allProjects = [...projects, ...archiveProjects];
-  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const matchesSearch = (project: Project | ArchiveProject) => {
-    const text = [project.title, project.category, project.summary, ...(project.searchTerms ?? []), ...project.stack].join(" ").toLowerCase();
-    return terms.every((term) => text.includes(term));
-  };
+  const matchesSearch = projectSearch(query);
   const matchesFilter = (project: Project | ArchiveProject) =>
     (activeCategory === "All" || project.category === activeCategory) && matchesSearch(project);
   const visibleProjects = projects.filter(matchesFilter);
   const visibleArchive = archiveProjects.filter(matchesFilter);
   const resultCount = visibleProjects.length + visibleArchive.length;
-  const isFiltered = activeCategory !== "All" || terms.length > 0;
+  const isFiltered = activeCategory !== "All" || query.trim().length > 0;
 
   function resetFilters() {
     setQuery("");

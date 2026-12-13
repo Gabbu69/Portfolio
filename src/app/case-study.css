@@ -18,7 +18,27 @@
 .case-study__image > div { position: relative; aspect-ratio: 16 / 10; background: var(--panel); border: 1px solid var(--line-soft); border-radius: 18px; overflow: hidden; }
 .case-study__image img { object-fit: contain; }
 .case-study__image--phone > div { aspect-ratio: 9 / 19; max-width: 400px; }
-.case-study__image figcaption { color: var(--muted); font-size: .75rem; line-height: 1.6; margin-top: 10px; }
+.case-study__image figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.6;
+}
+.case-study__image figcaption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+.case-study__image figcaption a:is(:hover, :focus-visible) { text-decoration: underline; }
 .case-study__layout { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 56px; align-items: start; padding-top: 48px; }
 .case-study__contents { position: sticky; top: 120px; display: grid; gap: 4px; }
 .case-study__contents > span { margin-bottom: 12px; font-size: .75rem; color: var(--muted); }

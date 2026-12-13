@@ -49,11 +49,14 @@
   },
   "rmais": {
     "repo": "https://github.com/Gabbu69/RMAIS",
-    "commit": "d30f98e15232cafcf8938ab8c000ffb70412d207",
-    "checkedAt": "2026-10-12",
+    "commit": "9ce6394cbb54734aa68199d03609a960e48ed41e",
+    "checkedAt": "2026-12-13",
     "documents": [
       "README.md",
-      "routes/web.php"
+      "routes/web.php",
+      "app/Services/MarketIntelligenceService.php",
+      "resources/views/partials/price-history.blade.php",
+      "tests/Feature/ThesisReadinessTest.php"
     ]
   },
   "anitala": {

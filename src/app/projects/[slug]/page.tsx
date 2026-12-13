@@ -18,13 +18,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProjectBySlug((await params).slug);
   if (!project) notFound();
+  const preview = projectPreviews[project.slug];
+  const images = [{ url: preview.src, alt: preview.alt }];
   const url = `/projects/${project.slug}`;
   return {
     title: project.title,
     description: project.summary,
     alternates: { canonical: url },
-    openGraph: { title: `${project.title} | Gabriel Paclibar`, description: project.summary, url, type: "website" },
-    twitter: { title: `${project.title} | Gabriel Paclibar`, description: project.summary, card: "summary_large_image" },
+    openGraph: { title: `${project.title} | Gabriel Paclibar`, description: project.summary, url, type: "website", images },
+    twitter: { title: `${project.title} | Gabriel Paclibar`, description: project.summary, card: "summary_large_image", images },
   };
 }
 
@@ -54,7 +56,13 @@ export default async function ProjectPage({ params }: Props) {
         {image ? (
           <figure className={`case-study__image case-study__image--${image.format ?? "screen"}`} data-virus-reveal={`${project.slug}-image`}>
             <div><Image src={image.src} alt={image.alt} fill sizes="(max-width: 768px) 92vw, 1040px" /></div>
-            <figcaption>{image.alt}</figcaption>
+            <figcaption>
+              <span>{image.alt}</span>
+              <a href={image.src} target="_blank" rel="noreferrer">
+                View full size<span className="sr-only"> (opens in a new tab)</span>
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            </figcaption>
           </figure>
         ) : null}
         <div className="case-study__layout">

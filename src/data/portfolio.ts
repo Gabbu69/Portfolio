@@ -195,9 +195,9 @@ export const portfolio = {
       category: "Community",
       featured: false,
       summary:
-        "A Laravel thesis prototype for monitoring rice and palay prices in M’lang, with traceable records, buyer and net-income comparisons, and explainable rule-based guidance.",
-      note: "The prototype does not claim to forecast future prices.",
-      stack: ["Laravel", "PHP", "Blade", "MySQL"],
+        "A bilingual price board for M’lang rice and palay. Farmers can check 30 days of prices and compare what each buyer would pay after transport and deductions.",
+      searchTerms: ["Rice Market Analysis and Intelligence System", "agriculture", "thesis", "Filipino", "net income", "price history"],
+      stack: ["Laravel", "PHP", "Blade", "Tailwind CSS", "SQLite", "MySQL"],
       repo: "https://github.com/Gabbu69/RMAIS",
     },
   ] satisfies readonly Project[],
