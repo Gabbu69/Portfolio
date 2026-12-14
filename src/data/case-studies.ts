@@ -26,6 +26,31 @@ function study(slug: keyof typeof evidence, content: Omit<ProjectCaseStudy, "sou
 }
 
 export const caseStudies = {
+  saka: study("saka", {
+    status: "Interactive data analysis · Philippine agriculture",
+    audience: "Analysts, researchers and students comparing crop performance across the Philippines.",
+    purpose: "Philippine corn production rose 2.22% in 2025 even as harvested area fell by about 17,385 hectares. I built SAKA to separate the effects of area and yield on harvests and to make every comparison traceable to its source.",
+    features: [
+      { title: "Harvest breakdown", description: "At the previous year’s yield, the smaller corn area would have reduced output by about 57,596 tonnes. Higher yield added 238,330 tonnes at the new area." },
+      { title: "Regional comparisons", description: "Select a region on the map to compare its production, rainfall estimates and farmgate prices. Switch a chart to its underlying table or export the figures to Excel and PDF." },
+      { title: "Forecast evaluation", description: "Over 20 quarterly rice tests ending in September 2026, repeating last year’s quarter beat ridge regression on mean absolute error. The dashboard shows both scores so readers can judge the model." },
+    ],
+    workflow: [
+      "Choose a crop, region and year to compare the harvest with the previous year.",
+      "Check how the change divides between harvested area and yield.",
+      "Compare historical predictions with reported observations and simple benchmarks.",
+      "Export the data and reproduce the national comparison using the linked case study.",
+    ],
+    layers: [
+      { name: "Data preparation", technology: "Python · pandas · SQLite", description: "I matched Philippine Statistics Authority tables by geography and period, reconciled national totals and kept gaps in World Food Programme rainfall estimates visible." },
+      { name: "Forecast testing", technology: "scikit-learn", description: "Each test trains on earlier observations, then estimates the next quarter of production or month of prices." },
+      { name: "Dashboard", technology: "Next.js · TypeScript · ECharts", description: "Charts, the interactive map and reports share a verified data snapshot." },
+    ],
+    limitations: [
+      "The published dashboard uses a dated snapshot. Reporting periods differ by series, and recent figures can change.",
+      "Some regional forecasts are withheld where boundaries changed or records are incomplete. Rainfall correlations alone cannot explain harvest changes.",
+    ],
+  }),
   anicrew: study("anicrew", {
     status: "Bilingual harvest coordination prototype",
     audience: "Rice farmers and crew leaders coordinating work before and during harvest day.",

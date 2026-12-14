@@ -1,4 +1,10 @@
 {
+  "saka": {
+    "repo": "https://github.com/Gabbu69/SAKA",
+    "commit": "790ad42812cdc7a07165cd5c1db855c9f72ba787",
+    "checkedAt": "2026-12-14",
+    "documents": ["CASE_STUDY.md", "pipeline/prepare.sql", "pipeline/forecast.py", "docs/SAKA-2025.pdf", "README.md"]
+  },
   "anicrew": {
     "repo": "https://github.com/Gabbu69/AniCrew",
     "commit": "5d9655e6bb3f72ab7533f0a03a7f579cb5e6425b",

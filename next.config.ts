@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return [{ source: "/saka", destination: "/saka/index.html" }];
+  },
   // The local sequential runner sets this only after route generation and a
   // successful standalone tsc check. Standard builds still check inside Next.
   typescript: {

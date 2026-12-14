@@ -5,6 +5,12 @@ import { allProjects } from "../src/data/portfolio";
 import { projectPreviews } from "../src/data/project-previews";
 import { projectSearch } from "../src/lib/project-search";
 
+test("SAKA can be found by analytical skill, crop and project name", () => {
+  for (const query of ["SAKA", "data analytics SQL", "palay forecasting", "corn Python"]) {
+    assert.ok(allProjects.filter(projectSearch(query)).some(project => project.slug === "saka"), query);
+  }
+});
+
 test("varied spellings, the full project name and stack lead to RMAIS", () => {
   for (const query of ["M'lang palay", "M’LANG rice", "mlang Laravel", "Rice Market Analysis and Intelligence System", "RMAIS SQLite"]) {
     assert.ok(allProjects.filter(projectSearch(query)).some(project => project.slug === "rmais"), query);

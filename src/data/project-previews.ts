@@ -8,6 +8,11 @@ type ProjectPreview = {
 };
 
 export const projectPreviews: Readonly<Record<string, ProjectPreview>> = {
+  saka: {
+    src: "/saka/saka-preview.png",
+    alt: "SAKA’s 2025 national overview with quarterly rice and corn harvests and a regional production map",
+    tone: "sage",
+  },
   anicrew: {
     src: "/images/projects/anicrew.webp",
     alt: "AniCrew sample harvest board showing scheduled harvests, confirmed workers, and open slots",

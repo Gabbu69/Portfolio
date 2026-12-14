@@ -119,6 +119,20 @@ export const portfolio = {
       repo: "https://github.com/rzgonzaga/USMHospital",
     },
     {
+      title: "SAKA",
+      slug: "saka",
+      caseStudy: caseStudies.saka,
+      eyebrow: "Agriculture · data analytics",
+      category: "Research",
+      featured: true,
+      summary:
+        "An interactive dashboard for Philippine rice and corn. Compare regional harvests, farmgate prices and rainfall, then check how well forecasts matched actual results.",
+      searchTerms: ["Smart Agricultural Knowledge & Analytics", "data analytics", "agriculture", "PSA", "palay", "yield", "forecasting", "Excel"],
+      stack: ["Python", "SQL", "pandas", "scikit-learn", "Next.js", "TypeScript", "ECharts"],
+      repo: "https://github.com/Gabbu69/SAKA",
+      live: "https://gabrielpaclibar.vercel.app/saka",
+    },
+    {
       title: "PSITS Thesis Scheduler",
       slug: "thesis-defense-scheduler",
       searchTerms: ["thesis_scheduler", "PSITS_thesis_scheduler", "Thesis Scheduler", "PSITS", "Thesis Defense Scheduler"],
