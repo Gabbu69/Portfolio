@@ -39,13 +39,12 @@ export function Hero({ identity, projectCount }: HeroProps) {
           <p className="folio-hero__headline" data-virus-reveal="hero-headline">{identity.headline}</p>
           <p className="folio-hero__intro" data-virus-reveal="hero-intro">{identity.intro}</p>
           <div className="folio-hero__actions" data-virus-reveal="hero-actions">
-            <a className="button button--primary" href="#work">Explore my work <ArrowDown aria-hidden="true" /></a>
+            <a className="button button--primary" href="#work">Try my projects <ArrowDown aria-hidden="true" /></a>
             <a className="button button--quiet" href="#contact">Let’s talk <ArrowUpRight aria-hidden="true" /></a>
           </div>
         </div>
         <div className="folio-art">
           <m.div className="folio-art__sun" style={{ y: effectsEnabled && !reduceMotion ? sunY : 0 }} aria-hidden="true" />
-          <span className="folio-art__vertical" aria-hidden="true">Built with care</span>
           <figure className="folio-art__portrait">
             <div className="folio-art__photo">
               <div className="folio-art__image-wrap">
@@ -55,14 +54,13 @@ export function Hero({ identity, projectCount }: HeroProps) {
               </div>
               <span className="folio-art__seal" aria-hidden="true"><span>EGP</span><small>CREATE</small></span>
             </div>
-            <figcaption><span>Gabriel Paclibar</span><span>Developer</span></figcaption>
+            <figcaption><span>Gabriel Paclibar</span><span>Open to work</span></figcaption>
           </figure>
-          <div className="folio-art__caption"><span>Keep refining.</span><span>Always learning.<br />Always building.</span></div>
         </div>
       </div>
       <div className="folio-hero__footer" data-virus-reveal="hero-footer">
         <a href="#work">{String(projectCount).padStart(2, "0")} projects to explore <ArrowDown aria-hidden="true" /></a>
-        <span className="folio-hero__craft">Think. Build. Refine.</span>
+        <div className="featured-jumps"><a href="#project-lecturemind">LectureMind <ArrowDown aria-hidden /></a><a href="#project-saka">SAKA <ArrowDown aria-hidden /></a></div>
       </div>
     </section>
   );

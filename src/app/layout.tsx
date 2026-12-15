@@ -34,9 +34,9 @@ const roleTitle = portfolio.identity.role.replace(/\b\w/g, (letter) =>
 );
 const title = `${portfolio.identity.fullName} | ${roleTitle}`;
 const socialTitle = `${portfolio.identity.shortName} | Portfolio`;
-const socialDescription = `${portfolio.identity.headline} Explore my selected software projects and research.`;
+const socialDescription = `${portfolio.identity.headline} Explore my software engineering and data analytics projects.`;
 const description =
-  `Portfolio of ${portfolio.identity.fullName}, an aspiring software engineer with hands-on full-stack development experience building practical applications for healthcare, agriculture, research, and community workflows.`;
+  `Portfolio of ${portfolio.identity.fullName}, a software engineer and data analyst. Try LectureMind’s offline reviewer and explore Philippine harvest data with SAKA.`;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   alternates: { canonical: "/" },
@@ -60,7 +60,9 @@ export const metadata: Metadata = {
   },
   keywords: [
     "Edgardo Gabriel Paclibar",
-    "aspiring software engineer",
+    "data analyst",
+    "data analytics",
+    "software engineer",
     "software engineering",
     "full-stack development",
     "React developer",

@@ -206,7 +206,7 @@ export function installVirusRuntime(
             const seed = Math.floor(Math.random() * 100000000) * 3 + variant;
             const header = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 80;
             const stopAt = (element: Element | null) => Math.max(scrollY, Math.min(remaining + scrollY, (element?.getBoundingClientRect().top ?? height) + scrollY - header - 24));
-            const hospitalElement = document.querySelector('[data-virus-reveal="project-usm-hospital"]') ?? document.querySelector("#work");
+            const hospitalElement = document.querySelector('[data-virus-reveal="project-lecturemind"]') ?? document.querySelector("#work");
             const contactElement = document.querySelector("#contact");
             const hospital = stopAt(hospitalElement);
             const contact = Math.max(hospital, stopAt(contactElement));

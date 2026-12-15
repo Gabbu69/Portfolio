@@ -2,6 +2,7 @@
 
 import { Search, X } from "lucide-react";
 import { useState } from "react";
+import { FlagshipCard } from "@/components/flagship-card";
 import { ProjectGalleryCard } from "@/components/project-gallery-card";
 import type { ArchiveProject, Project, ProjectCategory } from "@/data/portfolio";
 import { projectSearch } from "@/lib/project-search";
@@ -20,10 +21,12 @@ export function ProjectShowcase({ projects, archiveProjects, categories }: Proje
   const matchesSearch = projectSearch(query);
   const matchesFilter = (project: Project | ArchiveProject) =>
     (activeCategory === "All" || project.category === activeCategory) && matchesSearch(project);
+  const isFiltered = activeCategory !== "All" || query.trim().length > 0;
   const visibleProjects = projects.filter(matchesFilter);
+  const featured = visibleProjects.filter(project => project.spotlight);
+  const regular = isFiltered ? visibleProjects : visibleProjects.filter(project => !project.spotlight);
   const visibleArchive = archiveProjects.filter(matchesFilter);
   const resultCount = visibleProjects.length + visibleArchive.length;
-  const isFiltered = activeCategory !== "All" || query.trim().length > 0;
 
   function resetFilters() {
     setQuery("");
@@ -32,6 +35,10 @@ export function ProjectShowcase({ projects, archiveProjects, categories }: Proje
 
   return (
     <div className={styles.gallery}>
+      {!isFiltered && <div className={styles.spotlights}>
+        {featured.map(project => <FlagshipCard key={project.slug} slug={project.slug} title={project.title} />)}
+      </div>}
+      <h3 className={styles.directory}>All projects</h3>
       <div className={styles.toolbar}>
         <div className={styles.filters} role="group" aria-label="Filter projects by category" data-virus-reveal="project-filters">
           {categories.map((category) => (
@@ -76,14 +83,15 @@ export function ProjectShowcase({ projects, archiveProjects, categories }: Proje
           </div>
         )}
 
-        {visibleProjects.length > 0 && (
+        {regular.length > 0 && (
           <div className={styles.selected}>
-            {visibleProjects.map((project) => (
+            {regular.map((project) => project.spotlight ? (
+              <FlagshipCard key={project.slug} slug={project.slug} title={project.title} />
+            ) : (
               <ProjectGalleryCard
                 key={project.slug}
                 project={project}
-                heading="h3"
-                wide={!isFiltered && project.spotlight}
+                heading="h4"
               />
             ))}
           </div>

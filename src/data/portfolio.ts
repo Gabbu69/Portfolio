@@ -9,6 +9,7 @@ import { caseStudies, type ProjectCaseStudy } from "./case-studies";
 export const projectCategories = [
   "All",
   "Healthcare",
+  "Education",
   "Community",
   "Research",
 ] as const;
@@ -27,7 +28,7 @@ export type Project = {
   searchTerms?: readonly string[];
   note?: string;
   stack: readonly string[];
-  repo: string;
+  repo: string | null;
   live?: string;
 };
 
@@ -59,7 +60,10 @@ export type SkillIcon =
   | "git"
   | "github"
   | "vercel"
-  | "arduino";
+  | "arduino"
+  | "pandas"
+  | "kotlin"
+  | "charts";
 
 export type Skill = {
   name: string;
@@ -73,11 +77,11 @@ export const portfolio = {
     fullName: "Edgardo Gabriel Paclibar",
     shortName: "Gabriel Paclibar",
     initials: "EGP",
-    role: "Aspiring Software Engineer",
+    role: "Software Engineer & Data Analyst",
     email: "gabriellimjuco@gmail.com",
-    headline: "Useful software, built around real work.",
+    headline: "From lecture notes to crop forecasts.",
     intro:
-      "I’m Gabriel, an aspiring software engineer with hands-on experience in full-stack development. I build practical web apps, desktop tools, and connected prototypes around real workflows.",
+      "I built LectureMind to help students study from their own notes. With SAKA, I use Philippine crop data to explain why harvest totals change.",
     portrait: "/images/profile.webp",
   },
   navigation: [
@@ -97,30 +101,30 @@ export const portfolio = {
     role: "Developer Intern",
     period: "May 18 — July 10, 2026",
     summary:
-      "During my OJT, I explored and built prototypes around YAKAP-related encoding, X-ray, laboratory, and pharmacy workflows, with an emphasis on reducing repetitive steps and keeping information clear for staff.",
+      "I contributed across most modules of a private team project. My work focused on reducing repetitive steps and making records easier for staff to review.",
     privacyNote:
-      "These were prototype and learning projects, not claims of production deployment. No patient or confidential hospital data is shown here.",
+      "The project is private. This overview describes my internship work without sharing patient data, source code or internal screens.",
     logo: "/images/usm-hospital-logo-cutout.png",
     modules: ["YAKAP", "X-ray", "Laboratory", "Pharmacy"],
   },
   projects: [
     {
-      title: "USM Hospital System",
-      slug: "usm-hospital",
-      caseStudy: caseStudies["usm-hospital"],
-      eyebrow: "Hospital operations · full stack",
-      category: "Healthcare",
+      title: "LectureMind",
+      slug: "lecturemind",
+      caseStudy: caseStudies.lecturemind,
+      eyebrow: "Android · Study tools",
+      category: "Education",
       featured: true,
       spotlight: true,
-      summary:
-        "A collaborative hospital operations system connecting patient records, laboratory and radiology transactions, pharmacy inventory and dispensing, Konsulta settings, reports, and staff-specific dashboards.",
-      note: "Built around distinct workflows for administrators, doctors, nurses, pharmacists, laboratory staff, radiology staff, and receptionists.",
-      stack: ["Laravel", "PHP", "Vue", "Tailwind"],
-      repo: "https://github.com/rzgonzaga/USMHospital",
+      summary: "An Android study app for recording lectures, correcting transcripts and making notes, recall cards and quizzes. A text reviewer works offline without an API key.",
+      searchTerms: ["Lecture Mind", "Android", "offline", "flashcards", "education", "Gemini", "OpenAI", "student"],
+      stack: ["Kotlin", "Jetpack Compose", "Room", "WorkManager", "Media3"],
+      repo: "https://github.com/Gabbu69/LectureMind",
     },
     {
       title: "SAKA",
       slug: "saka",
+      spotlight: true,
       caseStudy: caseStudies.saka,
       eyebrow: "Agriculture · data analytics",
       category: "Research",
@@ -414,12 +418,15 @@ export const portfolio = {
     { name: "Next.js", icon: "nextjs", color: "#f5f5f0", note: "Full-stack React apps" },
     { name: "Tailwind", icon: "tailwind", color: "#38bdf8", note: "Fast, consistent UI work" },
     { name: "Node.js", icon: "node", color: "#75b85a", note: "APIs and tooling" },
-    { name: "Python", icon: "python", color: "#f3cb4d", note: "Automation, OCR, and APIs" },
+    { name: "Python", icon: "python", color: "#f3cb4d", note: "Data preparation and analysis with pandas" },
     { name: "FastAPI", icon: "fastapi", color: "#37d3ae", note: "Typed Python services" },
     { name: "Laravel", icon: "laravel", color: "#ff5b55", note: "Structured PHP applications" },
     { name: "PHP", icon: "php", color: "#8993be", note: "Server-side development" },
     { name: "Supabase", icon: "supabase", color: "#4be39c", note: "Data, auth, and realtime" },
-    { name: "Databases", icon: "database", color: "#d6fa63", note: "Relational data modeling" },
+    { name: "SQL", icon: "database", color: "#88a844", note: "Joining regional and national records" },
+    { name: "pandas", icon: "pandas", color: "#9f88f8", note: "Cleaning and matching crop data" },
+    { name: "ECharts", icon: "charts", color: "#ef8557", note: "Interactive charts and regional maps" },
+    { name: "Kotlin", icon: "kotlin", color: "#a37cf0", note: "LectureMind’s native Android app" },
     { name: "Git", icon: "git", color: "#f06a4b", note: "Everyday version control" },
     { name: "GitHub", icon: "github", color: "#f2f2ed", note: "Collaboration and shipping" },
     { name: "Vercel", icon: "vercel", color: "#f5f5f0", note: "Web deployment" },
@@ -427,9 +434,9 @@ export const portfolio = {
   ] satisfies readonly Skill[],
   about: {
     body:
-      "I like following a feature from its interface through the API and database, then testing that the pieces work together. Most of my projects start with a workflow that feels slower or more confusing than it needs to be.",
+      "I like building tools that let people check the answer for themselves. In LectureMind, a student can trace a quiz answer to a sentence in the lecture. In SAKA, a reader can follow a harvest figure back to its source table.",
     closing:
-      "I’m early in my career and looking for software engineering opportunities where I can learn from a team, contribute to interfaces, APIs, databases, and testing, and keep building useful things.",
+      "I’m looking for early-career roles in software engineering and data analytics. I enjoy building full-stack applications, checking data quality and explaining what the numbers show.",
     principles: [
       { number: "01", title: "Start with the workflow", text: "Understand what someone is already doing before changing the screen." },
       { number: "02", title: "Make the state obvious", text: "Use plain language, clear feedback, and data people can verify." },
@@ -438,9 +445,9 @@ export const portfolio = {
   },
   contact: {
     eyebrow: "Get in touch",
-    title: "Have something",
-    titleAccent: "useful in mind?",
-    body: "I’m open to early-career software engineering roles, collaborations, and conversations about practical software. I’m looking for a team where I can contribute and keep learning.",
+    title: "Let’s work",
+    titleAccent: "together.",
+    body: "I’m open to software engineering and data analytics roles. Tell me about your team, the problem you’re working on and where I could help.",
   },
 } as const;
 

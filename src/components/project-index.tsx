@@ -160,7 +160,7 @@ export function ProjectIndex() {
             <div className={styles.previewCopy}><p>{selected.summary}</p><ul aria-label={`${selected.title} technologies`}>{selected.stack.map((tool) => <li key={tool}>{tool}</li>)}</ul></div>
             <div className={styles.previewLinks}>
               <Link href={`/projects/${selected.slug}`} onClick={closeIndex}>Open case study <ArrowUpRight aria-hidden="true" /></Link>
-              {selected.caseStudy.sourceAvailability === "public" && <a href={selected.repo} target="_blank" rel="noreferrer"><Github aria-hidden="true" />Source<span className="sr-only"> for {selected.title}</span></a>}
+              {selected.caseStudy.sourceAvailability === "public" && selected.repo && <a href={selected.repo} target="_blank" rel="noreferrer"><Github aria-hidden="true" />Source<span className="sr-only"> for {selected.title}</span></a>}
             </div>
           </aside> : <aside className={`${styles.preview} ${styles.blankPreview}`} aria-hidden="true"><span>Keep exploring.</span><p>Every build starts with a useful question.</p></aside>}
         </div>

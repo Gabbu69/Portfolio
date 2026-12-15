@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [{ source: "/projects/usm-hospital", destination: "/#experience", permanent: false }];
+  },
   async rewrites() {
     return [{ source: "/saka", destination: "/saka/index.html" }];
   },

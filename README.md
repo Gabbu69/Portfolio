@@ -89,7 +89,7 @@ Follow the exact shape of an existing project item. TypeScript will flag require
 
 All selected/archive apps have shareable `/projects/[slug]` pages. The homepage retains search and categories and adds a **View details** link to every project. Each page covers purpose and audience, features, workflow, technical layers, limitations, and evidence. Unknown slugs return HTTP 404. Case-study URLs have individual metadata/canonical URLs and appear in the sitemap.
 
-Content is typed in `src/data/case-studies.ts` and connected to cards through `src/data/portfolio.ts`. `src/data/project-evidence.json` records public repository commits and documents reviewed on October 12, 2026. Evidence links use those snapshots, rather than fetching GitHub at runtime. Update the content and evidence together when capabilities change. The USM Hospital case study uses only the previously approved portfolio summary and assets because its source repository is private. LabTrack QR remains excluded.
+Content is typed in `src/data/case-studies.ts` and connected to cards through `src/data/portfolio.ts`. `src/data/project-evidence.json` records public repository commits and documents reviewed on October 12, 2026. Evidence links use those snapshots, rather than fetching GitHub at runtime. Update the content and evidence together when capabilities change. USM Hospital is private. Only the internship summary remains. The old case study URL leads to Experience. LectureMind and SAKA offer browser demos at `/projects/lecturemind/demo` and `/projects/saka/demo`. LabTrack QR remains excluded.
 
 Keep local-first data, demo data, serverless storage, configured services, and physical-device acceptance distinct. A demo link does not establish current backend setup or production adoption.
 

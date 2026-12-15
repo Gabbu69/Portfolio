@@ -43,7 +43,7 @@ export default function SocialImage() {
       <div style={{ position: "absolute", left: 794, top: 142, width: 302, display: "flex", flexDirection: "column", padding: "10px 10px 0", border: "1px solid #b2b1a4", background: "#fdfaf3", transform: "rotate(-3deg)", boxShadow: "8px 14px 25px #25272024" }}>
         <img src={`data:image/jpeg;base64,${portrait.toString("base64")}`} width={280} height={316} alt="" style={{ objectFit: "cover" }} />
         <div style={{ display: "flex", justifyContent: "space-between", padding: "13px 0", fontSize: 13, color: "#62665a" }}>
-          <span>{portfolio.identity.shortName}</span><span>Developer</span>
+          <span>{portfolio.identity.shortName}</span><span>Software &amp; Data</span>
         </div>
       </div>
       <div style={{ position: "absolute", left: 56, right: 56, bottom: 34, display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #b2b1a4", paddingTop: 17 }}>

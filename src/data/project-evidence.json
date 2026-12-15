@@ -1,4 +1,10 @@
 {
+  "lecturemind": {
+    "repo": "https://github.com/Gabbu69/LectureMind",
+    "commit": "41f9ac73c9d43d04be3239c9bd80d85673bac53a",
+    "checkedAt": "2026-12-15",
+    "documents": ["README.md", "app/src/main/java/com/lecturemind/app/ai/StudyTools.kt", "app/src/test/java/com/lecturemind/app/StudyToolsTest.kt"]
+  },
   "saka": {
     "repo": "https://github.com/Gabbu69/SAKA",
     "commit": "790ad42812cdc7a07165cd5c1db855c9f72ba787",

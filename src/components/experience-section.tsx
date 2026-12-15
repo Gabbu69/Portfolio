@@ -22,10 +22,10 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
         index="02"
         eyebrow="Experience / OJT"
         title="Inside the workflow."
-        description="At USM Hospital, I explored how small software tools could reduce repetitive encoding and make routine information easier to review."
+        description="As a developer intern, I worked with a team to connect the steps in a hospital visit."
       />
 
-      <div className="experience-layout">
+      <div className="experience-layout" id="project-usm-hospital">
         <div className="experience-identity" data-virus-reveal="experience-identity">
           <div className="experience-identity__logo">
             <Image

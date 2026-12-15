@@ -15,7 +15,7 @@ export function ProjectGalleryCard({
   wide?: boolean;
 }) {
   const preview = projectPreviews[project.slug];
-  const privateSource = project.caseStudy.sourceAvailability === "private";
+  const publicRepo = project.caseStudy.sourceAvailability === "public" ? project.repo : null;
   const url = `/projects/${project.slug}`;
 
   return (
@@ -52,10 +52,10 @@ export function ProjectGalleryCard({
               Live demo <ArrowUpRight aria-hidden="true" />
             </a>
           ) : null}
-          {privateSource ? (
+          {!publicRepo ? (
             <span>Private source</span>
           ) : (
-            <a href={project.repo} target="_blank" rel="noreferrer" aria-label={`View ${project.title} source on GitHub`}>
+            <a href={publicRepo} target="_blank" rel="noreferrer" aria-label={`View ${project.title} source on GitHub`}>
               Source <ArrowUpRight aria-hidden="true" />
             </a>
           )}

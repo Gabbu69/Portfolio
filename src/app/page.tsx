@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AboutSection } from "@/components/about-section";
 import { CredentialsSection } from "@/components/credentials-section";
 import { ContactSection } from "@/components/contact-section";
@@ -31,14 +32,12 @@ export default function Home() {
           projectCount={portfolio.projects.length + portfolio.archiveProjects.length}
         />
 
-        <GithubActivity github={portfolio.socials.github} />
-
         <section className="page-section" id="work">
           <SectionHeading
             index="01"
             eyebrow="Selected work"
-            title="Built for real work."
-            description={`${portfolio.projects.length} selected case studies plus ${portfolio.archiveProjects.length} recent GitHub builds across healthcare, research, agriculture, community tools, and connected systems.`}
+            title="Try my projects."
+            description="Turn a sample lecture into a quiz or predict a Philippine harvest. Both demos work without an account."
           />
           <ProjectShowcase
             projects={portfolio.projects}
@@ -53,14 +52,19 @@ export default function Home() {
           <SectionHeading
             index="03"
             eyebrow="Toolkit"
-            title="A stack with range."
-            description="I choose the stack around the problem, but these are the technologies I keep coming back to."
+            title="Software and data."
+            description="Select a tool to see how I use it, from Android apps to crop analysis."
           />
+          <div className="skill-evidence">
+            <Link prefetch={false} href="/projects/lecturemind#technical-layers"><strong>Software engineering</strong>Android study tools with Kotlin and Compose ↗</Link>
+            <Link prefetch={false} href="/projects/saka#technical-layers"><strong>Data analytics</strong>Matching records with Python, pandas and SQL ↗</Link>
+          </div>
           <SkillKeyboard skills={portfolio.skills} />
         </section>
 
         <CredentialsSection />
 
+        <GithubActivity github={portfolio.socials.github} />
         <AboutSection {...portfolio.about} />
       </main>
 

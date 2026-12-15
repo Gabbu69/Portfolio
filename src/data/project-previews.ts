@@ -23,10 +23,11 @@ export const projectPreviews: Readonly<Record<string, ProjectPreview>> = {
     alt: "Forma Trade marketplace showing wholesale product packs, unit prices, and supplier stock",
     tone: "sand",
   },
-  "usm-hospital": {
-    src: "/images/projects/usm-hospital.webp",
-    alt: "USM Hospital Information System sign-in screen",
-    tone: "lavender",
+  lecturemind: {
+    src: "/images/projects/lecturemind-notes.png",
+    alt: "LectureMind on Android with sample lecture notes and playback controls",
+    format: "phone",
+    tone: "sage",
   },
   "thesis-defense-scheduler": {
     src: "/images/psits-thesis-scheduler.webp",

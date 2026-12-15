@@ -11,7 +11,11 @@
 .case-study__status { display: inline-block; margin-top: 24px; padding: 8px 12px; background: var(--paper-deep); color: var(--red); border-left: 3px solid var(--red); font-size: .85rem; }
 .case-study__stack { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 24px 0 12px; list-style: none; }
 .case-study__stack li { padding: 7px 10px; border: 1px solid var(--line-soft); font-family: var(--font-geist-mono), monospace; font-size: .7rem; }
-.case-study__links { display: flex; flex-wrap: wrap; gap: 24px; }
+.case-study__links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.case-study__links a.button { color: #fffaf2; }
+.case-study__contribution { margin-top: 32px; padding-left: 22px; border-left: 3px solid var(--red); max-width: 76ch; }
+.case-study__contribution h2 { font-size: 1.5rem; font-weight: 650; }
+.case-study__contribution p { color: var(--ink-soft); line-height: 1.65; margin-top: 10px; }
 .case-study__links a:hover, .case-study__back:hover, .case-study__footer a:hover { color: var(--red); }
 .case-study__links > span { color: var(--muted); }
 .case-study__image { margin: 36px 0 0; }

@@ -35,6 +35,7 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
   const study: ProjectCaseStudy = project.caseStudy;
   const image = projectPreviews[project.slug];
+  const featured = "spotlight" in project && project.spotlight;
   const sections = ["Overview", "Features", "Workflow", "Technical layers", "Limitations", "Evidence"];
   return (
     <>
@@ -49,10 +50,24 @@ export default async function ProjectPage({ params }: Props) {
           <p className="case-study__status">{study.status}</p>
           <ul className="case-study__stack" aria-label="Technologies">{project.stack.map(item => <li key={item}>{item}</li>)}</ul>
           <div className="case-study__links">
-            {study.sourceAvailability === "public" ? <a href={project.repo} target="_blank" rel="noreferrer"><Github aria-hidden="true" />Source on GitHub<ArrowUpRight aria-hidden="true" /></a> : <span><LockKeyhole aria-hidden="true" />Private repository</span>}
-            {"live" in project && project.live ? <a href={project.live} target="_blank" rel="noreferrer">Open demo<ArrowUpRight aria-hidden="true" /></a> : null}
+            {featured && <Link href={`/projects/${project.slug}/demo`} prefetch={false} className="button button--primary">{project.slug === "saka" ? "Explore the harvest story" : "Try the reviewer"}<ArrowUpRight aria-hidden /></Link>}
+            {study.sourceAvailability === "public" && project.repo ? <a href={project.repo} target="_blank" rel="noreferrer"><Github aria-hidden="true" />Source on GitHub<ArrowUpRight aria-hidden="true" /></a> : <span><LockKeyhole aria-hidden="true" />Private repository</span>}
+            {"live" in project && project.live ? <a href={project.live} target="_blank" rel="noreferrer">{project.slug === "saka" ? "Open dashboard" : "Open demo"}<ArrowUpRight aria-hidden="true" /></a> : null}
           </div>
         </header>
+        {featured && (
+          <div className="case-study__contribution">
+            <h2>My contribution</h2>
+            {project.slug === "lecturemind" ? <>
+              <p>I built LectureMind in Kotlin and Jetpack Compose. I wanted students to be able to study without sending every lecture to an online provider.</p>
+              <p>I added an offline path that selects sentences from across the text and turns key terms into recall prompts. Each answer links back to its original wording so students can check it.</p>
+              <p><a className="underline" href="https://github.com/Gabbu69/LectureMind/releases/tag/v1.1.0-study" target="_blank" rel="noreferrer">View the Android Study release ↗</a></p>
+            </> : <>
+              <p>I matched crop records by region and period, checked national totals and built an interactive dashboard. I kept missing rainfall readings visible so a gap would never look like a dry month.</p>
+              <p>I tested a regression model against a simple forecast that repeats the same quarter from the previous year. The simpler method had a lower average absolute error across 20 quarterly rice tests.</p>
+            </>}
+          </div>
+        )}
         {image ? (
           <figure className={`case-study__image case-study__image--${image.format ?? "screen"}`} data-virus-reveal={`${project.slug}-image`}>
             <div><Image src={image.src} alt={image.alt} fill sizes="(max-width: 768px) 92vw, 1040px" /></div>

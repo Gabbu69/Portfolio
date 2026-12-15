@@ -1,11 +1,13 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import { Database } from "lucide-react";
+import { ChartNoAxesCombined, Database } from "lucide-react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useEffectsEnabled } from "@/components/use-effects-enabled";
 import {
   SiArduino,
+  SiPandas,
+  SiKotlin,
   SiFastapi,
   SiGit,
   SiGithub,
@@ -38,6 +40,9 @@ const skillIcons = {
   github: SiGithub,
   vercel: SiVercel,
   arduino: SiArduino,
+  pandas: SiPandas,
+  kotlin: SiKotlin,
+  charts: ChartNoAxesCombined,
 };
 
 type SkillKeyboardProps = {
