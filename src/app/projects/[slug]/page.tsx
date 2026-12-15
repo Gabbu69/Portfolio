@@ -11,6 +11,8 @@ import type { ProjectCaseStudy } from "@/data/case-studies";
 const navigation = portfolio.navigation.map(item => ({ ...item, href: `/${item.href}` }));
 type Props = { params: Promise<{ slug: string }> };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return allProjects.map(project => ({ slug: project.slug }));
 }
