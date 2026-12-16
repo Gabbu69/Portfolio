@@ -34,11 +34,13 @@
   },
   "halalscan": {
     "repo": "https://github.com/Gabbu69/HalalScan",
-    "commit": "862a9a2c050bc4256057d786476ae14fc110e414",
-    "checkedAt": "2026-10-12",
+    "commit": "c0e3f24e58149c0898420c81b702c31a92ae25f5",
+    "checkedAt": "2026-12-16",
     "documents": [
       "README.md",
-      "api/history.ts"
+      "docs/Pilot.md",
+      "docs/Pilot_verification.md",
+      "backend/data/context.json"
     ]
   },
   "ligtas-ai": {

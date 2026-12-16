@@ -40,8 +40,8 @@ export const projectPreviews: Readonly<Record<string, ProjectPreview>> = {
     tone: "sage",
   },
   halalscan: {
-    src: "/images/halalscan-knowledge.webp",
-    alt: "HalalScan ingredient knowledge interface",
+    src: "/images/projects/halalscan-dashboard.webp",
+    alt: "HalalScan dashboard with barcode, label photo and ingredient entry options alongside the product catalog",
     tone: "sage",
   },
   "ligtas-ai": {
